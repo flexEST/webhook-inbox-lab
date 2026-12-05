@@ -1,0 +1,16 @@
+{
+  "deliveries": [
+    {"order":"demo-A","version":3,"id":"shipment-first","kind":"ship_requested"},
+    {"order":"demo-A","version":3,"id":"shipment-first","kind":"ship_requested"},
+    {"order":"demo-B","version":2,"id":"orphan-payment","kind":"paid"},
+    {"order":"demo-A","version":1,"id":"created-A","kind":"created"},
+    {"order":"demo-A","version":2,"id":"payment-A","kind":"paid"},
+    {"order":"demo-A","version":3,"id":"second-envelope","kind":"ship_requested"},
+    {"order":"demo-A","version":3,"id":"conflicting-envelope","kind":"cancelled"},
+    {"order":"demo-A","version":4,"id":"ship-again","kind":"ship_requested"}
+  ],
+  "expect": {
+    "demo-A":{"state":"shipped","shipments":1,"pending":[]},
+    "demo-B":{"state":"new","shipments":0,"pending":[2]}
+  }
+}
